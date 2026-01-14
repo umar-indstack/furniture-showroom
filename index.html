@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LuxHome Furniture | Premium Home Furnishings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #fafafa;
+  color: #2c2c2c;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: #ffffff;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-top {
+  background: #2c2c2c;
+  color: white;
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.header-top-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.header-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #8b6f47;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #2c2c2c;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #8b6f47;
+}
+
+.header-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.search-icon, .cart-icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: #2c2c2c;
+  transition: color 0.3s;
+}
+
+.search-icon:hover, .cart-icon:hover {
+  color: #8b6f47;
+}
+
+.cart-count {
+  background: #8b6f47;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+}
+
+.cart-wrapper {
+  position: relative;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #f5f1eb 0%, #e8e0d6 100%);
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #2c2c2c;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #5a5a5a;
+  margin-bottom: 40px;
+}
+
+.btn-primary {
+  background: #8b6f47;
+  color: white;
+  padding: 18px 40px;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: #6b5637;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(139, 111, 71, 0.3);
+}
+
+/* Categories */
+.categories {
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.categories-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 60px;
+  color: #2c2c2c;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.category-card {
+  background: #fafafa;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.category-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  border-color: #8b6f47;
+}
+
+.category-image {
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(135deg, #8b6f47 0%, #6b5637 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+}
+
+.category-content {
+  padding: 25px;
+  text-align: center;
+}
+
+.category-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2c2c2c;
+}
+
+.category-content p {
+  color: #5a5a5a;
+  font-size: 14px;
+}
+
+/* Products */
+.products {
+  padding: 80px 20px;
+  background: #fafafa;
+}
+
+.products-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  border-color: #8b6f47;
+  background: #8b6f47;
+  color: white;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.product-image {
+  width: 100%;
+  height: 280px;
+  background: linear-gradient(135deg, #f5f1eb 0%, #e8e0d6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  position: relative;
+}
+
+.product-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #8b6f47;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.product-content {
+  padding: 25px;
+}
+
+.product-category {
+  color: #8b6f47;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.product-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2c2c2c;
+}
+
+.product-rating {
+  color: #ffa500;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.price-current {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c2c2c;
+}
+
+.price-old {
+  font-size: 18px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.add-to-cart {
+  width: 100%;
+  padding: 12px;
+  background: #8b6f47;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.add-to-cart:hover {
+  background: #6b5637;
+}
+
+/* Features */
+.features {
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.features-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.feature-item {
+  text-align: center;
+}
+
+.feature-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.feature-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2c2c2c;
+}
+
+.feature-item p {
+  color: #5a5a5a;
+  font-size: 14px;
+}
+
+/* Footer */
+footer {
+  background: #2c2c2c;
+  color: white;
+  padding: 60px 20px 30px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #8b6f47;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 2;
+  display: block;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: #8b6f47;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #444;
+  color: #999;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-main {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-top-content">
+      <span>📞 +91 XXXXXXXXXX</span>
+      <span>✉️ info@luxhome.in</span>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="logo">🪑 LuxHome</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <span class="search-icon">🔍</span>
+      <div class="cart-wrapper">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Transform Your Home</h1>
+    <p>Discover premium furniture that combines elegance, comfort, and timeless design. Create spaces you'll love to live in.</p>
+    <a href="#products" class="btn-primary">Shop Now</a>
+  </div>
+</section>
+
+<section class="categories" id="categories">
+  <div class="categories-container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-image">🛋️</div>
+        <div class="category-content">
+          <h3>Living Room</h3>
+          <p>150+ Products</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-image">🛏️</div>
+        <div class="category-content">
+          <h3>Bedroom</h3>
+          <p>120+ Products</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-image">🍽️</div>
+        <div class="category-content">
+          <h3>Dining Room</h3>
+          <p>90+ Products</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-image">🪑</div>
+        <div class="category-content">
+          <h3>Office</h3>
+          <p>80+ Products</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-image">🪴</div>
+        <div class="category-content">
+          <h3>Outdoor</h3>
+          <p>60+ Products</p>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-image">🪟</div>
+        <div class="category-content">
+          <h3>Decor</h3>
+          <p>200+ Products</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="products-container">
+    <div class="products-header">
+      <h2 class="section-title" style="margin: 0; text-align: left;">Featured Products</h2>
+      <div class="filter-buttons">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Sofas</button>
+        <button class="filter-btn">Tables</button>
+        <button class="filter-btn">Chairs</button>
+        <button class="filter-btn">Beds</button>
+      </div>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-image">🛋️</div>
+        <span class="product-badge">New</span>
+        <div class="product-content">
+          <div class="product-category">Living Room</div>
+          <h3 class="product-title">Modern Leather Sofa</h3>
+          <div class="product-rating">⭐⭐⭐⭐⭐ (4.8)</div>
+          <div class="product-price">
+            <span class="price-current">₹45,999</span>
+            <span class="price-old">₹59,999</span>
+          </div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">🪑</div>
+        <div class="product-content">
+          <div class="product-category">Dining Room</div>
+          <h3 class="product-title">Oak Dining Table Set</h3>
+          <div class="product-rating">⭐⭐⭐⭐⭐ (4.9)</div>
+          <div class="product-price">
+            <span class="price-current">₹32,999</span>
+          </div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">🛏️</div>
+        <span class="product-badge">Sale</span>
+        <div class="product-content">
+          <div class="product-category">Bedroom</div>
+          <h3 class="product-title">King Size Bed Frame</h3>
+          <div class="product-rating">⭐⭐⭐⭐⭐ (4.7)</div>
+          <div class="product-price">
+            <span class="price-current">₹28,999</span>
+            <span class="price-old">₹38,999</span>
+          </div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">🪑</div>
+        <div class="product-content">
+          <div class="product-category">Office</div>
+          <h3 class="product-title">Ergonomic Office Chair</h3>
+          <div class="product-rating">⭐⭐⭐⭐⭐ (4.6)</div>
+          <div class="product-price">
+            <span class="price-current">₹12,999</span>
+          </div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">🪴</div>
+        <div class="product-content">
+          <div class="product-category">Outdoor</div>
+          <h3 class="product-title">Garden Patio Set</h3>
+          <div class="product-rating">⭐⭐⭐⭐⭐ (4.5)</div>
+          <div class="product-price">
+            <span class="price-current">₹24,999</span>
+          </div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">🪟</div>
+        <span class="product-badge">Popular</span>
+        <div class="product-content">
+          <div class="product-category">Decor</div>
+          <h3 class="product-title">Modern Floor Lamp</h3>
+          <div class="product-rating">⭐⭐⭐⭐⭐ (4.8)</div>
+          <div class="product-price">
+            <span class="price-current">₹8,999</span>
+          </div>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-container">
+    <h2 class="section-title">Why Choose LuxHome</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🚚</div>
+        <h3>Free Delivery</h3>
+        <p>Free delivery on orders above ₹10,000</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure Payment</h3>
+        <p>100% secure payment gateway</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">↩️</div>
+        <h3>Easy Returns</h3>
+        <p>30-day return policy</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">⭐</div>
+        <h3>Premium Quality</h3>
+        <p>Handpicked premium furniture</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>LuxHome</h3>
+      <p>Your destination for premium furniture and home decor. Transform your living spaces with our curated collection.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#about">About Us</a>
+    </div>
+    <div class="footer-section">
+      <h3>Customer Service</h3>
+      <a href="#">Track Order</a>
+      <a href="#">Returns</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">FAQs</a>
+    </div>
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>📞 +91 XXXXXXXXXX</p>
+      <p>✉️ info@luxhome.in</p>
+      <p>📍 Mumbai, Maharashtra</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 LuxHome Furniture. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Simple cart functionality
+let cartCount = 0;
+const cartCountElement = document.querySelector('.cart-count');
+const addToCartButtons = document.querySelectorAll('.add-to-cart');
+
+addToCartButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    cartCount++;
+    cartCountElement.textContent = cartCount;
+    button.textContent = 'Added!';
+    button.style.background = '#27ae60';
+    setTimeout(() => {
+      button.textContent = 'Add to Cart';
+      button.style.background = '#8b6f47';
+    }, 2000);
+  });
+});
+
+// Filter buttons
+const filterButtons = document.querySelectorAll('.filter-btn');
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
